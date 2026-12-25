@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BookActions from "@/components/BookActions";
 import BookCard from "@/components/BookCard";
+import ComingSoon from "@/components/ComingSoon";
 import { BOOKS, getBookBySlug, money, STOCK_TEXT } from "@/lib/books";
 
 export function generateStaticParams() {
@@ -19,6 +20,16 @@ export async function generateMetadata({
   return {
     title: `${book.title} by ${book.author} — Paper & Ink`,
     description: book.description,
+    alternates: { canonical: `/books/${book.slug}` },
+    openGraph: {
+      title: `${book.title} by ${book.author} — Paper & Ink`,
+      description: book.description,
+      url: `/books/${book.slug}`,
+      type: "book",
+      ...(book.coverImage
+        ? { images: [{ url: book.coverImage, width: 1600, height: 2560, alt: `Cover of ${book.title} by ${book.author}` }] }
+        : {}),
+    },
   };
 }
 
@@ -133,6 +144,8 @@ export default async function BookPage({
           ))}
         </section>
       )}
+
+      {book.slug === "answer-faster-stay-human" && <ComingSoon />}
 
       {related.length > 0 && (
         <section>

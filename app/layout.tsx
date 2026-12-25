@@ -18,9 +18,34 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://paper-and-ink-bookstore.vercel.app"),
   title: "Paper & Ink — Books Worth Your Evening",
   description:
-    "Paper & Ink is an English-language online bookstore: fiction, ideas, history and memoirs, honestly described, fast delivery, cash on delivery.",
+    "Paper & Ink publishes practical AI guides and ebooks in English, honestly described. Start with Answer Faster, Stay Human by Mohamed Issaoui.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Paper & Ink — Books Worth Your Evening",
+    description:
+      "Practical AI guides and ebooks in English, honestly described. Start with Answer Faster, Stay Human by Mohamed Issaoui.",
+    url: "/",
+    siteName: "Paper & Ink",
+    type: "website",
+    images: [
+      {
+        url: "/covers/answer-faster-stay-human.png",
+        width: 1600,
+        height: 2560,
+        alt: "Cover of Answer Faster, Stay Human by Mohamed Issaoui",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Paper & Ink — Books Worth Your Evening",
+    description:
+      "Practical AI guides and ebooks in English, honestly described.",
+    images: ["/covers/answer-faster-stay-human.png"],
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

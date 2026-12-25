@@ -5,6 +5,30 @@ export const metadata: Metadata = {
   title: "Priced to Be Chosen — free diagnostic | Paper & Ink",
   description:
     "Why is nobody replying to your proposals? A free 15-minute diagnostic from Priced to Be Chosen, a forthcoming Paper & Ink guide on freelance pricing and proposals.",
+  alternates: { canonical: "/sample/priced-to-be-chosen" },
+  openGraph: {
+    title: "Priced to Be Chosen — free diagnostic | Paper & Ink",
+    description:
+      "Why is nobody replying to your proposals? A free 15-minute diagnostic from Priced to Be Chosen, a forthcoming Paper & Ink guide on freelance pricing and proposals.",
+    url: "/sample/priced-to-be-chosen",
+    siteName: "Paper & Ink",
+    type: "website",
+    images: [
+      {
+        url: "/api/gate/cover",
+        width: 640,
+        height: 1024,
+        alt: "Cover of Priced to Be Chosen by Mohamed Issaoui — an empty message bubble on deep burgundy",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Priced to Be Chosen — free diagnostic | Paper & Ink",
+    description:
+      "Why is nobody replying to your proposals? A free 15-minute diagnostic from our forthcoming guide.",
+    images: ["/api/gate/cover"],
+  },
 };
 
 /**
