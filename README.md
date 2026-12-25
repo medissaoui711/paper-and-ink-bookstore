@@ -1,26 +1,35 @@
-# Paper & Ink — English Bookstore
+# Paper & Ink — Next.js app (Phase 1)
 
-A single-file, English-language online bookstore prototype. No build step, no dependencies: open `index.html` and everything works.
-
-**Live demo:** https://paper-and-ink-bookstore.vercel.app
-
-## What is inside
-
-- **Home** — hero, category chips and this week's picks.
-- **Catalog & advanced search** — text search across title, author and publisher; filters for category, maximum price, minimum rating, in-stock only and on-sale only; six sort orders.
-- **Book detail** — description, pages, first publication year, publisher, availability, quantity picker and related titles.
-- **Cart** — quantity editing, removal, subtotal, free delivery over $50 (otherwise $5), and a cash-on-delivery order form. The cart persists in the visitor's browser via `localStorage`.
-
-Routing is hash-based (`#home`, `#catalog`, `#book/<id>`, `#cart`), so the whole store is one static file that can be hosted anywhere.
-
-## Design system
-
-Paper background `#FBF7EE`, navy ink `#1B2A4A`, burgundy primary `#7A2E3A`, muted gold `#B9975B` for decoration and stars only. Fraunces for book titles, Inter for the interface. Logical CSS properties throughout, visible keyboard focus, and `prefers-reduced-motion` support.
-
-## Honest status
-
-This is a prototype. The eight books, prices and stock states are sample data, covers are CSS-drawn placeholders, and order confirmation is front-end only — no server receives orders yet.
+English-language online bookstore rebuilt from the single-file prototype
+on Next.js (App Router) with TypeScript. No UI libraries; the design
+system (paper `#FBF7EE`, ink `#1B2A4A`, burgundy `#7A2E3A`, gold
+`#B9975B`, Fraunces + Inter) is carried over verbatim.
 
 ## Run it
 
-Open `index.html` in a browser, or serve the folder with any static host.
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
+npm start
+```
+
+## Structure
+
+- `app/` — routes: `/` home, `/catalog` advanced search,
+  `/books/[slug]` book detail (real URLs, statically generated),
+  `/cart` cart and cash-on-delivery form.
+- `components/` — header, book card, category chips, catalog filters,
+  book actions, cart.
+- `lib/books.ts` — the eight sample books, single data source for now.
+  Phase 2 replaces this file with database queries.
+- `lib/cart.tsx` — cart state persisted in `localStorage` under
+  `paper-ink-cart`, same key and line shape as the prototype.
+
+## Honest status
+
+Phase 1 of the plan in the prototype repository. This is still a
+prototype: sample data, CSS-drawn placeholder covers, and order
+confirmation is front-end only — no server receives orders yet, no
+database, no payments, no accounts. Free delivery over $50, otherwise
+$5, cash on delivery.
