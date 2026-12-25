@@ -25,6 +25,20 @@ export interface Book {
   year: number;
   publisher: string;
   description: string;
+  /** Real cover image path under public/, when available. */
+  coverImage?: string;
+  /** Launch badge text, e.g. "Launch price". */
+  badge?: string;
+  /** Digital format note, e.g. "Ebook · PDF + EPUB". */
+  format?: string;
+  /** Free sample download URL. */
+  sampleUrl?: string;
+  /** Short contents list for the detail page. */
+  contents?: string[];
+  /** Author biography paragraphs for the detail page. */
+  authorBio?: string[];
+  /** Availability override text (digital titles). */
+  availability?: string;
 }
 
 export const STOCK_TEXT: Record<StockState, string> = {
@@ -34,6 +48,40 @@ export const STOCK_TEXT: Record<StockState, string> = {
 };
 
 export const BOOKS: Book[] = [
+  {
+    id: 8,
+    slug: "answer-faster-stay-human",
+    title: "Answer Faster, Stay Human",
+    author: "Mohamed Issaoui",
+    category: "Practical AI Guides",
+    price: 19,
+    oldPrice: 24,
+    stars: 0,
+    stock: "in",
+    coverClass: "c1",
+    pages: 167,
+    year: 2026,
+    publisher: "Paper & Ink",
+    description:
+      "A practical guide to automating customer service with AI for small businesses — without sounding like a robot. Build a supervised system where AI triages, drafts and answers the routine, while a human decides every sensitive conversation. Ebook in PDF + EPUB, generated with artificial intelligence and edited and approved by the author.",
+    coverImage: "/covers/answer-faster-stay-human.png",
+    badge: "Launch price",
+    format: "Ebook · PDF + EPUB",
+    sampleUrl:
+      "https://raw.githubusercontent.com/medissaoui711/paper-and-ink-bookstore/main/books/answer-faster-stay-human/dist/sample-chapter-01.pdf",
+    contents: [
+      "11 chapters, from auditing your inbox to a 30-day implementation plan",
+      "The routine / judgment / sensitive triage system (Answer · Draft · Escalate)",
+      "22 ready-to-copy message templates for chat and email",
+      "13 prompts and 3 checklists for supervised AI replies",
+      "Complaints, refunds and follow-ups without losing the human touch",
+    ],
+    authorBio: [
+      "Mohamed Issaoui is an AI-powered full-stack developer who builds practical software for small businesses, including customer-messaging and order-confirmation systems. He also creates practical content that simplifies artificial intelligence and programming for non-specialists.",
+      "He writes guides for owners who want the speed of AI without losing the human judgment their customers trust. This book was generated with artificial intelligence and edited and approved by the author.",
+    ],
+    availability: "Digital ebook — checkout coming soon",
+  },
   { id: 0, slug: "season-of-migration-to-the-north", title: "Season of Migration to the North", author: "Tayeb Salih", category: "Fiction", price: 16, oldPrice: 22, stars: 5, stock: "in", coverClass: "c1", pages: 176, year: 1966, publisher: "NYRB Classics", description: "A young Sudanese man returns home from London and meets Mustafa Sa'eed, whose past in England hides a dark secret. The novel that redefined Arabic literature in English translation." },
   { id: 1, slug: "men-in-the-sun", title: "Men in the Sun", author: "Ghassan Kanafani", category: "Fiction", price: 13, oldPrice: 0, stars: 5, stock: "low", coverClass: "c2", pages: 160, year: 1963, publisher: "Lynne Rienner", description: "Three Palestinian refugees hide in a water tank to cross into Kuwait. A short, devastating novella about dignity, desperation and silence." },
   { id: 2, slug: "memory-in-the-flesh", title: "Memory in the Flesh", author: "Ahlam Mosteghanemi", category: "Fiction", price: 18, oldPrice: 24, stars: 4, stock: "in", coverClass: "c3", pages: 320, year: 1993, publisher: "Bloomsbury", description: "A wounded painter in exile falls for the daughter of his fallen comrade. A lyrical novel of love, memory and a homeland that will not let go." },

@@ -6,7 +6,7 @@ export default function HomePage() {
     <>
       <div className="hero">
         <div>
-          <p className="eyebrow">Hand-picked editions</p>
+          <p className="eyebrow">Featured ebook · Practical AI Guides</p>
           <h1>Your next book starts here.</h1>
           <p>
             Fiction, ideas, history and memoirs — honestly described, delivered
@@ -19,10 +19,14 @@ export default function HomePage() {
             </Link>
           </p>
         </div>
-        <div className="hero-cover" aria-hidden="true">
-          <b>Season of Migration to the North</b>
-          <small>Book of the week</small>
-        </div>
+        <Link href="/books/answer-faster-stay-human" aria-label="Answer Faster, Stay Human by Mohamed Issaoui — featured ebook">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="cover-img hero-book"
+            src="/covers/answer-faster-stay-human.png"
+            alt="Cover of Answer Faster, Stay Human by Mohamed Issaoui"
+          />
+        </Link>
       </div>
 
       <section aria-label="This week's picks">

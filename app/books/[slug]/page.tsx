@@ -36,20 +36,27 @@ export default async function BookPage({
   return (
     <>
       <div className="book-layout">
-        <div className={`cover ${book.coverClass}`}>
-          <span style={{ fontSize: 34 }}>{book.title}</span>
-          <small>{book.author}</small>
-        </div>
+        {book.coverImage ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="cover-img" src={book.coverImage} alt={`Cover of ${book.title} by ${book.author}`} />
+        ) : (
+          <div className={`cover ${book.coverClass}`}>
+            <span style={{ fontSize: 34 }}>{book.title}</span>
+            <small>{book.author}</small>
+          </div>
+        )}
         <div>
           <p className="eyebrow">{book.category}</p>
           <h1 style={{ fontSize: 42 }}>{book.title}</h1>
           <p className="author" style={{ fontSize: 18 }}>
             by {book.author}
           </p>
-          <p className="stars" aria-label={`Rated ${book.stars} out of 5`}>
-            {"★".repeat(book.stars)}
-            {"☆".repeat(5 - book.stars)}
-          </p>
+          {book.stars > 0 && (
+            <p className="stars" aria-label={`Rated ${book.stars} out of 5`}>
+              {"★".repeat(book.stars)}
+              {"☆".repeat(5 - book.stars)}
+            </p>
+          )}
           <p>{book.description}</p>
           <div className="meta">
             <div>
@@ -64,9 +71,15 @@ export default async function BookPage({
               <b>Publisher</b>
               {book.publisher}
             </div>
+            {book.format && (
+              <div>
+                <b>Format</b>
+                {book.format}
+              </div>
+            )}
             <div>
               <b>Availability</b>
-              <span className={`stock ${book.stock}`}>{STOCK_TEXT[book.stock]}</span>
+              <span className={`stock ${book.stock}`}>{book.availability ?? STOCK_TEXT[book.stock]}</span>
             </div>
           </div>
           <p className="price" style={{ fontSize: 30 }}>
@@ -75,14 +88,51 @@ export default async function BookPage({
               <>
                 <s>{money(book.oldPrice)}</s>{" "}
                 <span className="badge">
-                  Save {Math.round((1 - book.price / book.oldPrice) * 100)}%
+                  {book.badge ?? `Save ${Math.round((1 - book.price / book.oldPrice) * 100)}%`}
                 </span>
               </>
             )}
           </p>
           <BookActions book={book} />
+          {book.sampleUrl && (
+            <p>
+              <a className="btn btn-ghost" href={book.sampleUrl}>
+                Download free sample (Chapter 1)
+              </a>
+            </p>
+          )}
+          {book.format && (
+            <p className="author">
+              Checkout is being set up — no payment is taken yet. Add it to
+              your cart or read the free sample meanwhile.
+            </p>
+          )}
         </div>
       </div>
+
+      {book.contents && (
+        <section>
+          <div className="sec-head">
+            <h2>What&apos;s inside</h2>
+          </div>
+          <ul>
+            {book.contents.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {book.authorBio && (
+        <section>
+          <div className="sec-head">
+            <h2>About the author</h2>
+          </div>
+          {book.authorBio.map((para) => (
+            <p key={para.slice(0, 32)}>{para}</p>
+          ))}
+        </section>
+      )}
 
       {related.length > 0 && (
         <section>

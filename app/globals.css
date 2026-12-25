@@ -84,3 +84,6 @@ footer{border-block-start:1px solid var(--border);padding-block:32px;color:var(-
 .toast.show{transform:translate(-50%,0)}
 @media (max-width:860px){.hero,.book-layout,.cart-layout{grid-template-columns:1fr}h1{font-size:38px}.bar{flex-wrap:wrap;gap:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.cover-img{aspect-ratio:2/3;inline-size:100%;object-fit:cover;border-radius:8px;display:block}
+.book-layout .cover-img{inline-size:100%}
+.hero-book{max-inline-size:320px;margin-inline:auto;box-shadow:12px 12px 0 var(--gold)}
