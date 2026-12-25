@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper &amp; Ink — Books Worth Your Evening</title>
+<meta name="description" content="Paper & Ink is an English-language online bookstore: fiction, ideas, history and memoirs, honestly described, fast delivery, cash on delivery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--background:#FBF7EE;--surface:#fff;--ink:#1B2A4A;--primary:#7A2E3A;--primary-hover:#642430;--gold:#B9975B;--text-secondary:#5C554B;--border:#E3D8C6;--success:#2E6B4F;--warning:#8A5F0E;--error:#B42318;--radius-md:12px;--radius-lg:16px;--font-ui:"Inter",system-ui,sans-serif;--font-book:"Fraunces",Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--background);color:var(--ink);font-family:var(--font-ui);font-size:16px;line-height:1.65}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:4px}
+.wrap{max-inline-size:1200px;margin-inline:auto;padding-inline:24px}
+header{position:sticky;top:0;background:var(--background);border-block-end:1px solid var(--border);z-index:10}
+.bar{display:flex;align-items:center;gap:32px;padding-block:16px}
+.logo{font-family:var(--font-book);font-size:26px;font-weight:700}.logo span{color:var(--primary)}
+nav{display:flex;gap:24px;font-weight:600}nav a:hover{color:var(--primary)}
+.cart-link{margin-inline-start:auto;background:var(--ink);color:#fff;border-radius:var(--radius-md);padding:10px 18px;font-weight:700;font-variant-numeric:tabular-nums}
+.cart-link b{color:var(--gold)}
+.btn{background:var(--primary);color:#fff;border:0;border-radius:var(--radius-md);padding:12px 24px;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover:not(:disabled){background:var(--primary-hover)}
+.btn:disabled{background:var(--text-secondary);cursor:not-allowed;opacity:.65}
+.btn-ghost{background:transparent;color:var(--primary);border:1px solid var(--primary)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;padding-block:64px 48px}
+.eyebrow{color:var(--primary);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+h1{font-family:var(--font-book);font-size:52px;line-height:1.15;margin-block:12px 16px}
+.hero p{color:var(--text-secondary);font-size:19px;max-inline-size:34em}
+.hero-cover{background:var(--ink);color:#fff;border-radius:var(--radius-lg);aspect-ratio:2/3;max-inline-size:320px;margin-inline:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:32px;box-shadow:12px 12px 0 var(--gold)}
+.hero-cover b{font-family:var(--font-book);font-size:34px;line-height:1.3}
+.hero-cover small{color:var(--gold);font-weight:600;margin-block-start:16px}
+section{padding-block:24px 48px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-block-end:20px}
+h2{font-family:var(--font-book);font-size:32px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-block-end:24px}
+.chip{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:9px 20px;font:inherit;font-weight:600;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px;display:flex;flex-direction:column;gap:8px}
+.cover{aspect-ratio:2/3;border-radius:8px;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
+.cover span{font-family:var(--font-book);font-size:24px;font-weight:700;line-height:1.35}
+.cover small{margin-block-start:12px;opacity:.85}
+.c1{background:var(--ink)}.c2{background:var(--primary)}.c3{background:#2E6B4F}.c4{background:#5C554B}.c5{background:#3E4A6B}.c6{background:#8A5F0E}.c7{background:#4A2E3A}.c8{background:#274156}
+.card h3{font-family:var(--font-book);font-size:21px;line-height:1.4;margin:8px 0 0}
+.author{color:var(--text-secondary);font-size:14px;margin:0}
+.stars{color:var(--gold);letter-spacing:2px;margin:0}
+.stock{font-size:14px;font-weight:600;margin:0}
+.stock.in{color:var(--success)}.stock.low{color:var(--warning)}.stock.out{color:var(--error)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-block-start:auto}
+.price{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.price s{color:var(--text-secondary);font-size:15px;font-weight:500}
+.badge{background:var(--gold);color:var(--ink);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+.quote{background:var(--ink);color:#fff;border-radius:var(--radius-lg);padding:48px;text-align:center}
+.quote p{font-family:var(--font-book);font-size:30px;line-height:1.5;margin:0 0 12px}
+.quote small{color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:24px;margin-block-end:24px}
+.field label{display:block;font-weight:600;margin-block-end:6px}
+.field input[type="search"],.field select,.field input[type="text"],.field input[type="tel"]{inline-size:100%;padding:12px 16px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--background);color:var(--ink);font:inherit}
+.field input[type="range"]{inline-size:100%;accent-color:var(--primary)}
+.check{display:flex;align-items:center;gap:8px;font-weight:500;cursor:pointer;padding-block:8px}
+.check input{inline-size:20px;block-size:20px;accent-color:var(--primary)}
+.count{font-weight:700;font-variant-numeric:tabular-nums}
+.empty{text-align:center;color:var(--text-secondary);padding-block:48px;display:none}
+.empty p:first-child{font-family:var(--font-book);font-size:26px;color:var(--ink)}
+.book-layout{display:grid;grid-template-columns:340px 1fr;gap:48px;padding-block:48px;align-items:start}
+.book-layout .cover{inline-size:100%}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-block:24px}
+.meta div{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px}
+.meta b{display:block;font-size:13px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.06em}
+.qty{display:flex;align-items:center;gap:12px;margin-block:20px}
+.qty button{inline-size:44px;block-size:44px;border-radius:var(--radius-md);border:1px solid var(--border);background:var(--surface);font-size:20px;cursor:pointer}
+.qty output{font-size:20px;font-weight:700;min-inline-size:2em;text-align:center;font-variant-numeric:tabular-nums}
+.cart-layout{display:grid;grid-template-columns:1fr 380px;gap:32px;padding-block:48px;align-items:start}
+.line{display:flex;gap:20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:20px;margin-block-end:16px;align-items:center}
+.line .cover{inline-size:84px;flex:none;padding:10px}.line .cover span{font-size:15px}.line .cover small{display:none}
+.line h3{font-family:var(--font-book);margin:0 0 4px;font-size:20px}
+.remove{background:none;border:0;color:var(--error);font:inherit;font-weight:600;cursor:pointer;padding:0}
+.summary{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:24px}
+.summary h2{font-size:24px;margin-block-end:16px}
+.sum-row{display:flex;justify-content:space-between;padding-block:8px;font-variant-numeric:tabular-nums}
+.sum-row.total{border-block-start:1px solid var(--border);font-weight:700;font-size:19px;margin-block-start:8px;padding-block-start:16px}
+.free{color:var(--success);font-weight:700}
+.summary .field{margin-block-end:16px}
+.summary .btn{inline-size:100%}
+.note{color:var(--text-secondary);font-size:14px}
+.confirm{background:var(--success);color:#fff;border-radius:var(--radius-md);padding:24px;display:none;margin-block-start:20px}
+footer{border-block-start:1px solid var(--border);padding-block:32px;color:var(--text-secondary);text-align:center}
+.toast{position:fixed;inset-block-end:24px;inset-inline-start:50%;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:14px 28px;border-radius:999px;font-weight:600;transition:transform .3s;z-index:20}
+.toast.show{transform:translate(-50%,0)}
+.view{display:none}.view.active{display:block}
+@media (max-width:860px){.hero,.book-layout,.cart-layout{grid-template-columns:1fr}h1{font-size:38px}.bar{flex-wrap:wrap;gap:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="#home">Paper <span>&amp; Ink</span></a>
+  <nav aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#catalog">Catalog &amp; Search</a>
+  </nav>
+  <a class="cart-link" href="#cart">Cart · <b id="cartCount">0</b></a>
+</div></header>
+
+<main class="wrap">
+  <!-- HOME -->
+  <div class="view" id="view-home">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Hand-picked editions</p>
+        <h1>Your next book starts here.</h1>
+        <p>Fiction, ideas, history and memoirs — honestly described, delivered fast, paid for at your door. No accounts, no noise, just books worth your evening.</p>
+        <p><a class="btn" href="#catalog" style="display:inline-block">Browse the catalog</a></p>
+      </div>
+      <div class="hero-cover" aria-hidden="true"><b>Season of Migration to the North</b><small>Book of the week</small></div>
+    </div>
+    <section aria-label="This week's picks">
+      <div class="sec-head"><h2>This week's picks</h2><a href="#catalog" style="color:var(--primary);font-weight:700">View all →</a></div>
+      <div class="chips" id="homeChips" role="group" aria-label="Categories"></div>
+      <div class="grid" id="homeGrid"></div>
+    </section>
+    <section><div class="quote">
+      <p>“A reader lives a thousand lives before he dies. The man who never reads lives only one.”</p>
+      <small>Quote of the week</small>
+    </div></section>
+  </div>
+
+  <!-- CATALOG -->
+  <div class="view" id="view-catalog">
+    <section>
+      <div class="sec-head"><h2>Catalog &amp; advanced search</h2><p class="count" id="count" role="status" aria-live="polite"></p></div>
+      <div class="chips" id="catChips" role="group" aria-label="Categories"></div>
+      <div class="filters" aria-label="Search filters">
+        <div class="field"><label for="q">Search title, author or publisher</label>
+          <input id="q" type="search" placeholder="e.g. Mahfouz or Penguin"></div>
+        <div class="field"><label for="maxPrice">Maximum price</label>
+          <input id="maxPrice" type="range" min="10" max="30" step="1" value="30">
+          <p class="note" style="margin:4px 0 0">Up to $<output id="priceOut">30</output></p></div>
+        <div class="field"><label for="minStars">Minimum rating</label>
+          <select id="minStars"><option value="0">All ratings</option><option value="4">4 stars and up</option><option value="5">5 stars only</option></select></div>
+        <div class="field"><label for="sort">Sort by</label>
+          <select id="sort"><option value="featured">Featured first</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="stars">Highest rated</option><option value="year-desc">Newest first</option><option value="year-asc">Oldest first</option></select></div>
+        <div class="field">
+          <label class="check"><input type="checkbox" id="onlyAvailable"> In stock only</label>
+          <label class="check"><input type="checkbox" id="onlyDiscount"> On sale only</label>
+        </div>
+        <div class="field"><label>&nbsp;</label><button type="button" class="btn btn-ghost" id="reset" style="inline-size:100%">Reset filters</button></div>
+      </div>
+      <div class="grid" id="catGrid"></div>
+      <div class="empty" id="empty"><p>No books match those filters</p><p>Widen the price range or clear a filter or two.</p></div>
+    </section>
+  </div>
+
+  <!-- BOOK -->
+  <div class="view" id="view-book"><div id="bookDetail"></div></div>
+
+  <!-- CART -->
+  <div class="view" id="view-cart">
+    <section>
+      <div class="sec-head"><h2>Your cart</h2></div>
+      <div id="cartBody"></div>
+    </section>
+  </div>
+</main>
+
+<footer>Paper &amp; Ink · An English-language bookstore — fast delivery · cash on delivery · easy returns</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const BOOKS=[
+{id:0,t:"Season of Migration to the North",a:"Tayeb Salih",cat:"Fiction",price:16,old:22,stars:5,stock:"in",cls:"c1",pages:176,year:1966,publisher:"NYRB Classics",desc:"A young Sudanese man returns home from London and meets Mustafa Sa'eed, whose past in England hides a dark secret. The novel that redefined Arabic literature in English translation."},
+{id:1,t:"Men in the Sun",a:"Ghassan Kanafani",cat:"Fiction",price:13,old:0,stars:5,stock:"low",cls:"c2",pages:160,year:1963,publisher:"Lynne Rienner",desc:"Three Palestinian refugees hide in a water tank to cross into Kuwait. A short, devastating novella about dignity, desperation and silence."},
+{id:2,t:"Memory in the Flesh",a:"Ahlam Mosteghanemi",cat:"Fiction",price:18,old:24,stars:4,stock:"in",cls:"c3",pages:320,year:1993,publisher:"Bloomsbury",desc:"A wounded painter in exile falls for the daughter of his fallen comrade. A lyrical novel of love, memory and a homeland that will not let go."},
+{id:3,t:"The Muqaddimah",a:"Ibn Khaldun",cat:"Ideas",price:28,old:36,stars:5,stock:"in",cls:"c4",pages:480,year:1377,publisher:"Princeton University Press",desc:"Written in 1377, the founding text of sociology and historiography: how dynasties rise on group solidarity and decay within four generations."},
+{id:4,t:"The Arabs: A History",a:"Eugene Rogan",cat:"History",price:24,old:0,stars:4,stock:"in",cls:"c5",pages:704,year:2009,publisher:"Basic Books",desc:"Five centuries of Arab history told from Arab sources, from the Ottoman conquest to the present day. The standard one-volume history in English."},
+{id:5,t:"The Days",a:"Taha Hussein",cat:"Memoir",price:15,old:19,stars:4,stock:"low",cls:"c6",pages:256,year:1929,publisher:"AUC Press",desc:"The blind boy from a poor Egyptian village who became the dean of Arabic literature tells his own story, with wit and unsparing honesty."},
+{id:6,t:"I, Yusuf",a:"Ayman Otoom",cat:"Fiction",price:17,old:0,stars:4,stock:"out",cls:"c7",pages:352,year:2019,publisher:"Interlink Books",desc:"The story of Joseph retold as a contemporary novel of prison, patience and prophecy. Currently out of stock — join the waitlist."},
+{id:7,t:"Cities of Salt",a:"Abdelrahman Munif",cat:"Fiction",price:21,old:27,stars:5,stock:"in",cls:"c8",pages:640,year:1984,publisher:"Vintage",desc:"Oil arrives in a desert oasis and a whole way of life vanishes. The great epic of what wealth does to a place that never asked for it."}
+];
+const STOCK_TEXT={in:"In stock",low:"Only a few copies left",out:"Out of stock"};
+const CART_KEY="paper-ink-cart";
+const loadCart=()=>{try{return JSON.parse(localStorage.getItem(CART_KEY))||[]}catch{return[]}};
+const saveCart=c=>{localStorage.setItem(CART_KEY,JSON.stringify(c));updateCount()};
+const updateCount=()=>document.getElementById("cartCount").textContent=loadCart().reduce((s,i)=>s+i.qty,0);
+function addToCart(id,qty=1){const c=loadCart();const line=c.find(i=>i.id===id);line?line.qty=Math.min(10,line.qty+qty):c.push({id,qty});saveCart(c);
+  const t=document.getElementById("toast");t.textContent=`Added “${BOOKS[id].t}” to your cart`;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+const money=n=>"$"+n.toFixed(2).replace(/\.00$/,"");
+const cardHTML=b=>`<article class="card">
+  <a href="#book/${b.id}"><div class="cover ${b.cls}"><span>${b.t}</span><small>${b.a}</small></div></a>
+  <h3><a href="#book/${b.id}">${b.t}</a></h3>
+  <p class="author">${b.a} · ${b.cat} · ${b.year}</p>
+  <p class="stars" aria-label="Rated ${b.stars} out of 5">${"★".repeat(b.stars)}${"☆".repeat(5-b.stars)}</p>
+  <p class="stock ${b.stock}">${STOCK_TEXT[b.stock]}</p>
+  <div class="row"><span class="price">${money(b.price)} ${b.old?`<s>${money(b.old)}</s>`:""}</span>
+  ${b.old?`<span class="badge">Save ${Math.round((1-b.price/b.old)*100)}%</span>`:""}</div>
+  <button type="button" class="btn" data-add="${b.id}" ${b.stock==="out"?"disabled":""}>${b.stock==="out"?"Out of stock":"Add to cart"}</button>
+</article>`;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(b&&!b.disabled)addToCart(Number(b.dataset.add))});
+
+/* Home */
+const cats=["All",...new Set(BOOKS.map(b=>b.cat))];
+let homeCat="All";
+function renderChips(el,active){el.innerHTML=cats.map(c=>`<button type="button" class="chip" data-cat="${c}" aria-pressed="${c===active}">${c}</button>`).join("")}
+function renderHome(){renderChips(document.getElementById("homeChips"),homeCat);
+  document.getElementById("homeGrid").innerHTML=BOOKS.filter(b=>homeCat==="All"||b.cat===homeCat).map(cardHTML).join("")}
+document.getElementById("homeChips").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b){homeCat=b.dataset.cat;renderHome()}});
+
+/* Catalog */
+let catCat="All";
+const els={};["q","maxPrice","priceOut","minStars","onlyAvailable","onlyDiscount","sort"].forEach(id=>els[id]=document.getElementById(id));
+function renderCatalog(){
+  renderChips(document.getElementById("catChips"),catCat);
+  els.priceOut.textContent=els.maxPrice.value;
+  const q=els.q.value.trim().toLowerCase();
+  let list=BOOKS.filter(b=>(catCat==="All"||b.cat===catCat)&&
+    (!q||b.t.toLowerCase().includes(q)||b.a.toLowerCase().includes(q)||b.publisher.toLowerCase().includes(q))&&
+    b.price<=Number(els.maxPrice.value)&&b.stars>=Number(els.minStars.value)&&
+    (!els.onlyAvailable.checked||b.stock!=="out")&&(!els.onlyDiscount.checked||b.old>0));
+  const sorters={"price-asc":(x,y)=>x.price-y.price,"price-desc":(x,y)=>y.price-x.price,"stars":(x,y)=>y.stars-x.stars,"year-desc":(x,y)=>y.year-x.year,"year-asc":(x,y)=>x.year-y.year};
+  if(sorters[els.sort.value])list=[...list].sort(sorters[els.sort.value]);
+  document.getElementById("count").textContent=list.length?`Showing ${list.length} of ${BOOKS.length} books`:"No results";
+  document.getElementById("empty").style.display=list.length?"none":"block";
+  document.getElementById("catGrid").innerHTML=list.map(cardHTML).join("");
+}
+document.getElementById("catChips").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b){catCat=b.dataset.cat;renderCatalog()}});
+["q","maxPrice","minStars","onlyAvailable","onlyDiscount","sort"].forEach(id=>els[id].addEventListener("input",renderCatalog));
+document.getElementById("reset").onclick=()=>{catCat="All";els.q.value="";els.maxPrice.value=30;els.minStars.value=0;els.onlyAvailable.checked=false;els.onlyDiscount.checked=false;els.sort.value="featured";renderCatalog()};
+
+/* Book detail */
+function renderBook(id){
+  const b=BOOKS[id]||BOOKS[0];let qty=1;
+  const related=BOOKS.filter(x=>x.cat===b.cat&&x.id!==b.id);
+  document.getElementById("bookDetail").innerHTML=`
+  <div class="book-layout">
+    <div class="cover ${b.cls}"><span style="font-size:34px">${b.t}</span><small>${b.a}</small></div>
+    <div>
+      <p class="eyebrow">${b.cat}</p>
+      <h1 style="font-size:42px">${b.t}</h1>
+      <p class="author" style="font-size:18px">by ${b.a}</p>
+      <p class="stars" aria-label="Rated ${b.stars} out of 5">${"★".repeat(b.stars)}${"☆".repeat(5-b.stars)}</p>
+      <p>${b.desc}</p>
+      <div class="meta">
+        <div><b>Pages</b>${b.pages}</div><div><b>First published</b>${b.year}</div>
+        <div><b>Publisher</b>${b.publisher}</div><div><b>Availability</b><span class="stock ${b.stock}">${STOCK_TEXT[b.stock]}</span></div>
+      </div>
+      <p class="price" style="font-size:30px">${money(b.price)} ${b.old?`<s>${money(b.old)}</s> <span class="badge">Save ${Math.round((1-b.price/b.old)*100)}%</span>`:""}</p>
+      <div class="qty"><span style="font-weight:600">Quantity</span>
+        <button type="button" id="qMinus" aria-label="Decrease quantity">−</button>
+        <output id="qOut">1</output>
+        <button type="button" id="qPlus" aria-label="Increase quantity">+</button></div>
+      <p><button type="button" class="btn" id="addBtn" ${b.stock==="out"?"disabled":""}>${b.stock==="out"?"Out of stock":"Add to cart"}</button>
+      <a class="btn btn-ghost" href="#cart" style="display:inline-block">Go to cart</a></p>
+    </div>
+  </div>
+  ${related.length?`<section><div class="sec-head"><h2>More ${b.cat.toLowerCase()}</h2></div><div class="grid">${related.map(cardHTML).join("")}</div></section>`:""}`;
+  const out=document.getElementById("qOut");
+  document.getElementById("qMinus").onclick=()=>{qty=Math.max(1,qty-1);out.textContent=qty};
+  document.getElementById("qPlus").onclick=()=>{qty=Math.min(10,qty+1);out.textContent=qty};
+  const add=document.getElementById("addBtn");if(add)add.onclick=()=>addToCart(b.id,qty);
+}
+
+/* Cart */
+function renderCart(){
+  const cart=loadCart(),body=document.getElementById("cartBody");
+  if(!cart.length){body.innerHTML=`<div class="empty" style="display:block"><p>Your cart is empty</p>
+    <p>Every great library starts with a single book.</p>
+    <p><a class="btn" href="#catalog" style="display:inline-block">Browse the catalog</a></p></div>`;return}
+  const subtotal=cart.reduce((s,i)=>s+BOOKS[i.id].price*i.qty,0);
+  const delivery=subtotal>=50?0:5;
+  body.innerHTML=`<div class="cart-layout"><div>
+    ${cart.map(i=>{const b=BOOKS[i.id];return `<div class="line">
+      <div class="cover ${b.cls}"><span>${b.t}</span></div>
+      <div style="flex:1"><h3><a href="#book/${b.id}">${b.t}</a></h3>
+        <p class="author">${b.a}</p><p class="price">${money(b.price*i.qty)}</p>
+        <button type="button" class="remove" data-remove="${b.id}">Remove</button></div>
+      <div class="qty" style="margin:0">
+        <button type="button" data-dec="${b.id}" aria-label="Decrease quantity">−</button>
+        <output>${i.qty}</output>
+        <button type="button" data-inc="${b.id}" aria-label="Increase quantity">+</button></div>
+    </div>`}).join("")}
+  </div>
+  <aside class="summary" aria-label="Order summary">
+    <h2>Order summary</h2>
+    <div class="sum-row"><span>Subtotal</span><span>${money(subtotal)}</span></div>
+    <div class="sum-row"><span>Delivery</span><span class="${delivery?"":"free"}">${delivery?money(delivery):"Free"}</span></div>
+    ${delivery?`<p class="note">Add ${money(50-subtotal)} more for free delivery.</p>`:""}
+    <div class="sum-row total"><span>Total</span><span>${money(subtotal+delivery)}</span></div>
+    <form id="orderForm" style="margin-block-start:20px">
+      <div class="field"><label for="name">Full name</label><input id="name" type="text" required autocomplete="name"></div>
+      <div class="field"><label for="phone">Phone number</label><input id="phone" type="tel" required autocomplete="tel"></div>
+      <div class="field"><label for="address">Delivery address</label><input id="address" type="text" required autocomplete="street-address"></div>
+      <button type="submit" class="btn">Place order — cash on delivery</button>
+      <p class="note">You pay when your books arrive. No card needed.</p>
+    </form>
+    <div class="confirm" id="confirm" role="status"></div>
+  </aside></div>`;
+  body.querySelectorAll("[data-inc]").forEach(btn=>btn.onclick=()=>{const c=loadCart();const l=c.find(i=>i.id==btn.dataset.inc);l.qty=Math.min(10,l.qty+1);saveCart(c);renderCart()});
+  body.querySelectorAll("[data-dec]").forEach(btn=>btn.onclick=()=>{let c=loadCart();const l=c.find(i=>i.id==btn.dataset.dec);l.qty--;if(l.qty<1)c=c.filter(i=>i.id!=btn.dataset.dec);saveCart(c);renderCart()});
+  body.querySelectorAll("[data-remove]").forEach(btn=>btn.onclick=()=>{saveCart(loadCart().filter(i=>i.id!=btn.dataset.remove));renderCart()});
+  document.getElementById("orderForm").onsubmit=e=>{e.preventDefault();
+    const name=document.getElementById("name").value.trim();
+    const box=document.getElementById("confirm");
+    box.style.display="block";
+    box.innerHTML=`<b>Thank you, ${name}.</b><br>Your order of ${money(subtotal+delivery)} is confirmed. Pay in cash when it arrives.`;
+    saveCart([]);setTimeout(renderCart,4000)};
+}
+
+/* Router */
+function route(){
+  const hash=location.hash||"#home";
+  const [view,param]=hash.slice(1).split("/");
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  if(view==="catalog"){document.getElementById("view-catalog").classList.add("active");renderCatalog()}
+  else if(view==="book"){document.getElementById("view-book").classList.add("active");renderBook(Number(param))}
+  else if(view==="cart"){document.getElementById("view-cart").classList.add("active");renderCart()}
+  else{document.getElementById("view-home").classList.add("active");renderHome()}
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+route();updateCount();
+</script>
+</body>
+</html>
