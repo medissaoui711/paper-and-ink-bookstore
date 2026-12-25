@@ -1,55 +1,123 @@
 /**
  * Storage for the Book 2 validation gate (download counter + waitlist).
  *
- * Production: Upstash Redis REST (Vercel KV) when KV_REST_API_URL /
- * KV_REST_API_TOKEN (or UPSTASH_REDIS_REST_URL / _TOKEN) are set.
+ * Production: Redis via the connection string the Vercel Upstash
+ * integration provisioned for this project
+ * (PAPER_AND_INK_BOOKSTORE_REDIS_URL, rediss://default:<pass>@<host>:6379),
+ * spoken over the native RESP protocol with a minimal client below —
+ * no extra dependency. If KV_REST_API_URL / KV_REST_API_TOKEN (or the
+ * UPSTASH_REDIS_REST_* pair) are set instead, the REST API is used.
+ * Verified 2026-12-26: the connection password is NOT accepted as a
+ * REST bearer token for this integration, hence the native protocol.
+ *
  * Local development fallback: a JSON file under .data/ — this does NOT
  * persist on Vercel's serverless filesystem, so production counting
  * requires the Redis env vars. The UI never claims otherwise.
  */
 import { promises as fs } from "fs";
 import path from "path";
+import net from "net";
+import tls from "tls";
 
-/**
- * The Vercel Upstash integration provisioned for this project exposes a
- * single prefixed connection string (PAPER_AND_INK_BOOKSTORE_REDIS_URL,
- * rediss://default:<token>@<host>:6379) instead of KV_REST_API_* vars.
- * Upstash serves its REST API on the same host and the connection
- * password is the REST token, so derive both from that URL when the
- * explicit REST vars are absent.
- */
-function deriveRest(): { url?: string; token?: string } {
-  const conn =
-    process.env.PAPER_AND_INK_BOOKSTORE_REDIS_URL ||
-    process.env.REDIS_URL ||
-    process.env.KV_URL;
-  if (!conn) return {};
+const CONN =
+  process.env.PAPER_AND_INK_BOOKSTORE_REDIS_URL ||
+  process.env.REDIS_URL ||
+  process.env.KV_URL;
+const REST_URL =
+  process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+const REST_TOKEN =
+  process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+
+export const gateStorageMode =
+  CONN || (REST_URL && REST_TOKEN) ? "redis" : "file";
+
+function encodeCommand(parts: (string | number)[]): string {
+  let out = `*${parts.length}\r\n`;
+  for (const p of parts) {
+    const s = String(p);
+    out += `$${Buffer.byteLength(s)}\r\n${s}\r\n`;
+  }
+  return out;
+}
+
+/** Parse one RESP reply from buf; returns [value, bytesConsumed] or null if incomplete. */
+function parseReply(buf: Buffer): [unknown, number] | null {
+  if (buf.length === 0) return null;
+  const type = String.fromCharCode(buf[0]);
+  const lineEnd = buf.indexOf("\r\n");
+  if (lineEnd === -1) return null;
+  const line = buf.subarray(1, lineEnd).toString();
+  if (type === "+") return [line, lineEnd + 2];
+  if (type === "-") throw new Error(`Redis: ${line}`);
+  if (type === ":") return [Number(line), lineEnd + 2];
+  if (type === "$") {
+    const len = Number(line);
+    if (len === -1) return [null, lineEnd + 2];
+    if (buf.length < lineEnd + 2 + len + 2) return null;
+    return [
+      buf.subarray(lineEnd + 2, lineEnd + 2 + len).toString(),
+      lineEnd + 2 + len + 2,
+    ];
+  }
+  throw new Error(`Redis: unexpected reply type ${type}`);
+}
+
+async function redisNative(command: (string | number)[]): Promise<unknown> {
+  const u = new URL(CONN as string);
+  const port = Number(u.port || 6379);
+  const useTls = u.protocol === "rediss:";
+  const socket = useTls
+    ? tls.connect({ host: u.hostname, port, servername: u.hostname })
+    : net.connect({ host: u.hostname, port });
+  socket.setTimeout(8000);
   try {
-    const u = new URL(conn);
-    if (!u.hostname || !u.password) return {};
-    return {
-      url: `https://${u.hostname}`,
-      token: decodeURIComponent(u.password),
-    };
-  } catch {
-    return {};
+    await new Promise<void>((resolve, reject) => {
+      socket.once(useTls ? "secureConnect" : "connect", resolve);
+      socket.once("error", reject);
+      socket.once("timeout", () => reject(new Error("Redis timeout")));
+    });
+    const commands: (string | number)[][] = [];
+    if (u.password) {
+      commands.push(
+        u.username
+          ? ["AUTH", decodeURIComponent(u.username), decodeURIComponent(u.password)]
+          : ["AUTH", decodeURIComponent(u.password)],
+      );
+    }
+    commands.push(command);
+    const replies: unknown[] = [];
+    let buf = Buffer.alloc(0);
+    await new Promise<void>((resolve, reject) => {
+      socket.on("data", (chunk: Buffer) => {
+        buf = Buffer.concat([buf, chunk]);
+        try {
+          let parsed = parseReply(buf);
+          while (parsed) {
+            replies.push(parsed[0]);
+            buf = buf.subarray(parsed[1]);
+            if (replies.length === commands.length) return resolve();
+            parsed = parseReply(buf);
+          }
+        } catch (e) {
+          reject(e);
+        }
+      });
+      socket.once("error", reject);
+      socket.once("timeout", () => reject(new Error("Redis timeout")));
+      for (const c of commands) socket.write(encodeCommand(c));
+    });
+    return replies[replies.length - 1];
+  } finally {
+    socket.destroy();
   }
 }
-const derived = deriveRest();
-const REDIS_URL =
-  process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || derived.url;
-const REDIS_TOKEN =
-  process.env.KV_REST_API_TOKEN ||
-  process.env.UPSTASH_REDIS_REST_TOKEN ||
-  derived.token;
-
-export const gateStorageMode = REDIS_URL && REDIS_TOKEN ? "redis" : "file";
 
 async function redis(command: (string | number)[]): Promise<unknown> {
-  const res = await fetch(REDIS_URL as string, {
+  if (CONN) return redisNative(command);
+  const res = await fetch(REST_URL as string, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${REDIS_TOKEN}`,
+      Authorization: `Bearer ${REST_TOKEN}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify(command),
