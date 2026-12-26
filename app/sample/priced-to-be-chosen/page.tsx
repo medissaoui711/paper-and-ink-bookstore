@@ -44,8 +44,9 @@ export default function SamplePage() {
         <img
           src="/api/gate/cover"
           alt="Priced to Be Chosen cover — an empty message bubble on deep burgundy"
-          width={640}
-          height={1024}
+          width={800}
+          height={1280}
+          className="sample-cover"
           style={{ inlineSize: "100%", blockSize: "auto", borderRadius: 12 }}
         />
         <div>

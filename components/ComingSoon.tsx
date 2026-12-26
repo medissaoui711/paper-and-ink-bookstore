@@ -18,8 +18,8 @@ export default function ComingSoon() {
             className="cover-img coming-soon-cover"
             src="/api/gate/cover"
             alt="Cover of Priced to Be Chosen by Mohamed Issaoui — an empty message bubble on deep burgundy"
-            width={640}
-            height={1024}
+            width={800}
+            height={1280}
           />
         </Link>
         <div>
